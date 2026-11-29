@@ -101,6 +101,7 @@ Version 1.9
 - faster startup: tool forms are created when their tab is first opened (tools register with REGISTER_TOOL)
 - added generic 1-Wire master (reset/presence, Read ROM, Search ROM, raw bytes) using a CH341A GPIO UIO stream
 - added DS18B20 / DS1822 / DS18S20 temperature sensor
+- added HX711 load cell amplifier/ADC with tare and calibration
 - added AT58MP1T1RS32A 5.8 GHz motion sensor (UART)
 - added DYP-A01 ultrasonic distance sensor (UART)
 

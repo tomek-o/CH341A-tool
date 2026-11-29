@@ -8,6 +8,7 @@
 #include <System.hpp>
 
 #include "CH341A/CH341AConf.h"
+#include "CH341A/tools/HX711/Hx711Conf.h"
 
 class Settings
 {
@@ -45,6 +46,7 @@ public:
 	} Logging;
 
 	CH341AConf ch341a;
+	Hx711Conf hx711;
 };
 
 extern Settings appSettings;

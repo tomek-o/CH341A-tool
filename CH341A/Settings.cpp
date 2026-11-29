@@ -100,6 +100,7 @@ int Settings::Read(AnsiString asFileName)
 	}
 
 	ch341a.fromJson(root["ch341a"]);
+	hx711.fromJson(root["hx711"]);
 
 	return 0;
 }
@@ -126,6 +127,7 @@ int Settings::Write(AnsiString asFileName)
 	}
 
 	ch341a.toJson(root["ch341a"]);
+	hx711.toJson(root["hx711"]);
 
 	std::string outputConfig = writer.write( root );
 
