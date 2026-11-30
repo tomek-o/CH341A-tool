@@ -83,6 +83,20 @@ public:
 	*/
 	int UioStream(const uint8_t *commands, unsigned int count, unsigned int expectedIn, uint8_t *in);
 
+	/** Maximum number of packets in one UioStreamPackets call (32 bytes each, within the
+		default CH341DLL buffer length of 1024 bytes) */
+	enum { UIO_MAX_PACKETS = 32 };
+
+	/** Executes several UIO stream packets in one CH341WriteRead call, so the CH341 runs them
+		back to back without a USB round trip between packets (for timing-critical sequences).
+		Each packet holds count[i] command bytes (1...UIO_MAX_COMMANDS, header and END added here)
+		and every packet must contain exactly inPerPacket IN commands.
+		\param in receives packetCount * inPerPacket bytes
+		\return 0 on success
+	*/
+	int UioStreamPackets(const uint8_t *const *commands, const unsigned int *count, unsigned int packetCount,
+		unsigned int inPerPacket, uint8_t *in);
+
 	/** Regular SPI with 4 lines */
 	int SpiTransfer(void *buffer, unsigned int count);
 

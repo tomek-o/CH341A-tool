@@ -9,6 +9,7 @@
 
 #include "CH341A/CH341AConf.h"
 #include "CH341A/tools/HX711/Hx711Conf.h"
+#include "CH341A/tools/HCSR04/HcSr04Conf.h"
 
 class Settings
 {
@@ -47,6 +48,7 @@ public:
 
 	CH341AConf ch341a;
 	Hx711Conf hx711;
+	HcSr04Conf hcsr04;
 };
 
 extern Settings appSettings;

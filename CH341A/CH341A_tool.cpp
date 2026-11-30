@@ -14,6 +14,8 @@ USEFORM("CH341A\tools\SHT11\FormCH341SHT11.cpp", frmCH341SHT11);
 USEFORM("CH341A\tools\OneWire\FormCH341OneWire.cpp", frmCH341OneWire);
 USEFORM("CH341A\tools\OneWire\FormCH341DS18B20.cpp", frmCH341DS18B20);
 USEFORM("CH341A\tools\HX711\FormHx711.cpp", frmHx711);
+USEFORM("CH341A\tools\HCSR04\FormHcSr04.cpp", frmHcSr04);
+USEFORM("CH341A\tools\HCSR04\FormHcSr04I2C.cpp", frmHcSr04I2C);
 USEFORM("CH341A\tools\MDIO\FormCH341MdioDetect.cpp", frmCH341MdioDetect);
 USEFORM("CH341A\tools\MDIO\FormCH341MdioWriteRead.cpp", frmCH341MdioWriteRead);
 USEFORM("CH341A\tools\MDIO\FormCH341MdioMmdWriteRead.cpp", frmCH341MdioMmdWriteRead);
@@ -145,6 +147,8 @@ static const char *const toolOrder[] = {
 	"TfrmCH341Max6675",
 	"TfrmAT58MP1T1RS32A",
 	"TfrmDYP_A01",
+	"TfrmHcSr04",
+	"TfrmHcSr04I2C",
 	"TfrmCH341Tm1637",
 	"TfrmCH341I2CMAX30102",
 	"TfrmCH341_SPI_PN532",

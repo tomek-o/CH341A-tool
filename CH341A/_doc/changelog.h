@@ -104,5 +104,7 @@ Version 1.9
 - added HX711 load cell amplifier/ADC with tare and calibration
 - added AT58MP1T1RS32A 5.8 GHz motion sensor (UART)
 - added DYP-A01 ultrasonic distance sensor (UART)
+- added HC-SR04 ultrasonic distance sensor (GPIO trigger/echo: Trig = D3/CLK, Echo = D7/MISO) with sample period calibration
+- added HC-SR04 I2C mode (RCWL-9300D / RCWL-9610 controller, address 0x57) in a separate window
 
 */

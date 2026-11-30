@@ -7,8 +7,6 @@
 - BQ8030, BQ8050 modules
 - PCF8574 test board?
 - MDIO: TDR using some switch chip
-- SPI: nRF24L01
-	- capture logitech keyboard communication
 
 */
 

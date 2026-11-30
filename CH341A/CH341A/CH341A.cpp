@@ -719,6 +719,44 @@ int CH341A::UioStream(const uint8_t *commands, unsigned int count, unsigned int 
 	return 0;
 }
 
+int CH341A::UioStreamPackets(const uint8_t *const *commands, const unsigned int *count, unsigned int packetCount,
+	unsigned int inPerPacket, uint8_t *in)
+{
+	if (index == INVALID_INDEX)
+	{
+		return -1;
+	}
+	if (packetCount == 0 || packetCount > UIO_MAX_PACKETS || inPerPacket == 0 || inPerPacket > UIO_MAX_COMMANDS)
+	{
+		return -3;
+	}
+	// every command packet occupies a whole 32-byte USB packet: 0xAB, commands, END, zero padding
+	std::vector<uint8_t> buf(packetCount * mCH341_PACKET_LENGTH, 0);
+	for (unsigned int i = 0; i < packetCount; i++)
+	{
+		if (count[i] == 0 || count[i] > UIO_MAX_COMMANDS)
+		{
+			return -3;
+		}
+		uint8_t *p = &buf[i * mCH341_PACKET_LENGTH];
+		p[0] = mCH341A_CMD_UIO_STREAM;
+		memcpy(&p[1], commands[i], count[i]);
+		p[1 + count[i]] = mCH341A_CMD_UIO_STM_END;
+	}
+	// each packet returns its IN bytes as one block
+	unsigned long inLength = 0;
+	if (!CH341WriteRead(index, static_cast<unsigned long>(buf.size()), &buf[0], inPerPacket, packetCount, &inLength, in))
+	{
+		return -2;
+	}
+	if (inLength != packetCount * inPerPacket)
+	{
+		LOG("UioStreamPackets: expected %u bytes, got %lu\n", packetCount * inPerPacket, inLength);
+		return -4;
+	}
+	return 0;
+}
+
 int CH341A::SpiTransfer(void *buffer, unsigned int count)
 {
 	if (index == INVALID_INDEX)
